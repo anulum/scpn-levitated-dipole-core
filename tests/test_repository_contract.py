@@ -116,6 +116,13 @@ STATIC_BADGES = {
         ),
         "https://github.com/sponsors/anulum",
     ),
+    "Buy Me a Coffee": (
+        (
+            "https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00"
+            "?logo=buymeacoffee&logoColor=black"
+        ),
+        "https://buymeacoffee.com/anulum",
+    ),
 }
 WORKFLOW_ROOT = (
     "https://github.com/anulum/scpn-levitated-dipole-core/actions/workflows/"

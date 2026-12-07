@@ -6,23 +6,23 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Levitated Dipole Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the floating superconducting ring in its closed
-dipole field, the levitation force balance the configuration model
-checks, and the closed-field map. The ring field is computed from a
+Both images are original generated artwork derived from this repository's
+own domain surface — the levitation force balance the configuration model
+checks and the closed-field map. The ring field is computed from a
 two-dimensional coil-section current pair, not hand-drawn. The
 right-hand text panel states only facts backed by the repository
 itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the floating ring in its computed dipole field
-  with the levitation coil above (used by ``README.md``).
 - ``repo_header_force_balance.png`` — the levitation force versus coil
   weight gate.
 - ``repo_header_closed_field.png`` — the dense closed-field map.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -213,113 +213,6 @@ def _save(fig: Any, plt: Any, name: str) -> None:
     print(f"generated {target}")
 
 
-def generate_floating_ring() -> None:
-    """Generate ``repo_header.png``: the floating ring in its field."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(-2.9, 2.9)
-    ax.set_ylim(-1.45, 1.45)
-    ax.set_aspect("equal")
-
-    mesh_x, mesh_z, b_x, b_z = ring_dipole_field(
-        320, 200, 2.9, 1.45, ring_radius=0.85, z_centre=-0.15
-    )
-    magnitude = np.sqrt(b_x**2 + b_z**2)
-    ax.contourf(
-        mesh_x,
-        mesh_z,
-        np.log10(magnitude + 2e-2),
-        levels=30,
-        cmap=_glow_cmap(),
-        alpha=0.8,
-    )
-    ax.streamplot(
-        mesh_x,
-        mesh_z,
-        b_x,
-        b_z,
-        color=CYAN,
-        linewidth=0.6,
-        density=1.2,
-        arrowsize=0.0,
-    )
-
-    theta = np.linspace(0.0, 2.0 * np.pi, 60)
-    for coil_x, mark in ((-0.85, "x"), (0.85, "o")):
-        ax.plot(
-            coil_x,
-            -0.15,
-            mark,
-            color=MAGENTA,
-            ms=11,
-            mew=2.4,
-            alpha=0.95,
-        )
-        ax.plot(
-            coil_x + 0.16 * np.cos(theta),
-            -0.15 + 0.16 * np.sin(theta),
-            color=MAGENTA,
-            lw=1.4,
-            alpha=0.85,
-        )
-    ax.text(
-        0,
-        -0.5,
-        "floating SC coil",
-        color=MAGENTA,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    ax.add_patch(
-        plt.Rectangle(
-            (-0.42, 1.18),
-            0.84,
-            0.16,
-            fill=False,
-            ec=GREEN,
-            lw=1.6,
-            alpha=0.9,
-        )
-    )
-    ax.annotate(
-        "",
-        xy=(0, 0.35),
-        xytext=(0, 1.14),
-        arrowprops={
-            "arrowstyle": "-",
-            "color": GREEN,
-            "lw": 0.8,
-            "alpha": 0.4,
-            "linestyle": ":",
-        },
-    )
-    ax.text(
-        0.52,
-        1.22,
-        "levitation coil",
-        color=GREEN,
-        fontsize=7.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-
-    ax.text(
-        0,
-        -1.36,
-        "closed dipole field · no ends, no interlinked coil (LDX-class)",
-        color="#445566",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "A Ring Afloat In Its Own Field")
-    _save(fig, plt, "repo_header.png")
-
-
 def generate_force_balance() -> None:
     """Generate ``repo_header_force_balance.png``: the levitation gate."""
     plt = _pyplot()
@@ -484,6 +377,5 @@ def generate_closed_field() -> None:
 
 
 if __name__ == "__main__":
-    generate_floating_ring()
     generate_force_balance()
     generate_closed_field()
