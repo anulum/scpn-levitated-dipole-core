@@ -17,7 +17,7 @@ IEEE-754 binary64 on the Python floor (SI units; the configuration carries
 the conductor current in kiloamperes):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/coil.py` | amp-turns, current-centroid diameter, dipole moment `pi r^2 N I` | `* /` |
 | `physics/levitation.py` | required radial field (as printed and from the loop force), required field gradient, levitation margin | `* /` |
 | `physics/charging.py` | charge-transfer ratio `M / L_F`, induced current, agreement ratio | `* /` |
@@ -54,14 +54,14 @@ performance measurement. Parameters: 20000 closed-form points and
 ### `closed_forms` (resonant field, perpendicular beta, marginal pressure ratio, induced current per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 1.164 | 1.885 | 2.003 | 1.280 | 858778 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 64.486 | 95.216 | 110.004 | 67.240 | 15507 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

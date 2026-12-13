@@ -18,7 +18,7 @@ and what it may not. Design record: `docs/adr/0006-device-3d-and-cad-models.md`.
 Five per state, all annular tubes, named and ordered:
 
 | Body | Inner diameter | Outer diameter | Height |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `floating_coil_inner_subcoil` | 0.552 m printed | **declared** | 0.069 m printed |
 | `floating_coil_middle_subcoil` | 0.555 m printed | **declared** | 0.125 m printed |
 | `floating_coil_outer_subcoil` | 0.585 m printed | 0.764 m printed | 0.162 m printed |
@@ -46,7 +46,7 @@ record's non-claims say the same.
 ## What is declared and what each declaration rests on
 
 | Declared value | Reading |
-|---|---|
+| --- | --- |
 | inner sub-coil outer diameter, 0.555 m | the pack is called continuous, so it meets the next sub-coil |
 | middle sub-coil outer diameter, 0.585 m | the same |
 | cryostat height, 0.3475 m | a circular cross-section with the two printed diameters |

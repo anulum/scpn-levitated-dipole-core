@@ -41,7 +41,7 @@ configuration does not carry**, and four relation modules evaluated on
 them:
 
 | Declaration | Carries | Why the configuration cannot |
-|---|---|---|
+| --- | --- | --- |
 | `WindingDeclaration` | turn count | the configuration has no turns field |
 | `ChargingDeclaration` | two inductances, charging current | the charging circuit is a separate machine |
 | `HeatingDeclaration` | frequencies, total power | heating is not a coil parameter |

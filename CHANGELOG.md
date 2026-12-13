@@ -14,6 +14,12 @@ SCPN Levitated Dipole Core — CHANGELOG
 
 ### Changed
 
+- Markdown and TOML files follow the new linters: table separator rows carry
+  spaces; e-mail addresses are autolinked; the NOTICE title is a heading; pipes
+  inside code in table cells are escaped, so those rows render as one cell;
+  repeated `Added` and `Changed` lists within a release section are one list (no
+  entry changed); TOML comments are aligned (`pyproject.toml`; the data are
+  unchanged).
 - The brand marks are those of the owner's 2026-12-08 brand kit: their
   metadata is the shared house set (title, author, description, copyright
   and licence, and the kit's name) instead of the editing tool's entries;
@@ -35,6 +41,15 @@ SCPN Levitated Dipole Core — CHANGELOG
 
 ### Added
 
+- Supply-chain and CI hardening: every workflow job starts with the pinned
+  egress-hardening step; the security audit scans every requirements lock
+  with osv-scanner and runs the repository's own Semgrep rules
+  (`.semgrep.yml`) in a digest-pinned container without network; pull
+  requests get a dependency review. `tests/test_ci_hardening.py` keeps the
+  arrangement in place.
+- Lint hooks for YAML (yamllint), Markdown (markdownlint-cli2) and TOML
+  (taplo), and a conventional-commit form check at commit-msg beside the
+  trailer check.
 - `SECURITY-INSIGHTS.yml`, an OpenSSF Security Insights 2.2.0 document of the
   reporting route, the owner, the licence, the linked policies, the security
   tools the workflows run and the release distribution points, and
@@ -90,58 +105,6 @@ SCPN Levitated Dipole Core — CHANGELOG
   without build isolation from hash-locked `setuptools` and `wheel`
   (`requirements-build.txt`), installed into clean base and CAD environments
   and exercised from outside the checkout by `tools/installed_package_check.py`.
-
-### Changed
-
-- The README opens with the group's illustrated header image, described by
-  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
-  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
-  logos. The owner's brand marks are in `docs/assets/brand/` under
-  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
-  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
-  writes `repo_header.png`.
-- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
-  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
-  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
-  regenerated; the code-scanning, Scorecard and Go set-up actions and the
-  reuse and typos hooks move to their newest releases, and the Scorecard
-  workflow publishes its result.
-- The heating anchors cite the page that prints them: the two-frequency
-  sentence and the `5 kW` power are on p. 2377 of the filed design paper,
-  not p. 2378 (where only the Fig. 2 caption repeats the power). No value
-  changes.
-
-- The physical constants name their editions: `MU0` is the pre-2019 SI
-  convention (the permeability note now names CODATA 2018 and 2022), and the
-  electron mass is the CODATA 2022 value, about `1.4 x 10^-9` above CODATA
-  2018. No value changes; a test binds each edition and offset.
-
-- `scpn_levitated_dipole_core.observability` is now a package with one
-  module per responsibility — vocabulary, catalogue binding, frames, clocks,
-  signals and channels, plan composition, record parsing — behind the
-  unchanged public import path. The 34 public names, canonical plan bytes and
-  refusal behaviour are unchanged.
-
-- The documentation gate reads only files git would publish, so a
-  git-ignored private tree is never link-checked (it failed the gate locally
-  while passing in CI, where that tree is absent). Hooks without their own
-  stage list run before a commit and before a push only; commit-msg runs the
-  trailer guard alone.
-- Local and hosted gates check the same cohorts: `make typecheck` now checks
-  `src/` as CI does, `make test` measures `src/` as CI does, `conftest.py`
-  joins the typed cohort everywhere, and `make validate` runs the workflow
-  audit. A parity test binds the make targets and the preflight plan to the
-  hosted workflows, and an enrollment test maps every tracked file to exactly
-  one gated surface.
-
-- Install every CI dependency from hash-locked requirement sets with
-  `--require-hashes`: the development toolchain, the CAD extra, the audit
-  and inventory tools, and the first-party kernel library by source-archive
-  digest at the commit pinned in `pyproject.toml`. `make lock` regenerates
-  the sets; the package itself installs with `--no-deps`. Toolchain, action
-  and interpreter pins move to their newest releases.
-
-### Added
 
 - The coil set in two states, tessellated and exact (`device_3d_model`,
   `device_cad_model`, ADR 0006). The rollout plan assigned this family a
@@ -214,15 +177,6 @@ SCPN Levitated Dipole Core — CHANGELOG
   fixture is regenerated from the public surface and re-pinned. All new
   members are declarations: no observation, phase, mapping, or control
   authority is created.
-
-### Fixed
-
-- Added the nullable `timing_uncertainty_s` channel member (always `null`;
-  no event-relative candidate is applicable) so the diagnostic-plan
-  channel shape matches the portfolio-uniform envelope 1.1.0 contract;
-  fixture regenerated and re-pinned.
-
-### Added
 
 - Local gate parity with the wider ecosystem: the pre-commit chain now
   also runs REUSE licensing compliance and a typographical checker
@@ -302,6 +256,54 @@ SCPN Levitated Dipole Core — CHANGELOG
 
 ### Changed
 
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`, each pinned by SHA-256 in
+  `tests/test_brand_marks.py`. `docs/assets/generate_header.py` no longer
+  writes `repo_header.png`.
+- The development and audit tools move to ruff 0.17.6, mypy 2.4.1, pytest
+  9.2.0, coverage 7.18.0, hypothesis 6.170.29, PyYAML 6.0.4, types-PyYAML
+  6.0.12.20261206, reuse 6.3.0 and cyclonedx-bom 9.0.2, with every lock
+  regenerated; the code-scanning, Scorecard and Go set-up actions and the
+  reuse and typos hooks move to their newest releases, and the Scorecard
+  workflow publishes its result.
+- The heating anchors cite the page that prints them: the two-frequency
+  sentence and the `5 kW` power are on p. 2377 of the filed design paper,
+  not p. 2378 (where only the Fig. 2 caption repeats the power). No value
+  changes.
+
+- The physical constants name their editions: `MU0` is the pre-2019 SI
+  convention (the permeability note now names CODATA 2018 and 2022), and the
+  electron mass is the CODATA 2022 value, about `1.4 x 10^-9` above CODATA
+  2018. No value changes; a test binds each edition and offset.
+
+- `scpn_levitated_dipole_core.observability` is now a package with one
+  module per responsibility — vocabulary, catalogue binding, frames, clocks,
+  signals and channels, plan composition, record parsing — behind the
+  unchanged public import path. The 34 public names, canonical plan bytes and
+  refusal behaviour are unchanged.
+
+- The documentation gate reads only files git would publish, so a
+  git-ignored private tree is never link-checked (it failed the gate locally
+  while passing in CI, where that tree is absent). Hooks without their own
+  stage list run before a commit and before a push only; commit-msg runs the
+  trailer guard alone.
+- Local and hosted gates check the same cohorts: `make typecheck` now checks
+  `src/` as CI does, `make test` measures `src/` as CI does, `conftest.py`
+  joins the typed cohort everywhere, and `make validate` runs the workflow
+  audit. A parity test binds the make targets and the preflight plan to the
+  hosted workflows, and an enrollment test maps every tracked file to exactly
+  one gated surface.
+
+- Install every CI dependency from hash-locked requirement sets with
+  `--require-hashes`: the development toolchain, the CAD extra, the audit
+  and inventory tools, and the first-party kernel library by source-archive
+  digest at the commit pinned in `pyproject.toml`. `make lock` regenerates
+  the sets; the package itself installs with `--no-deps`. Toolchain, action
+  and interpreter pins move to their newest releases.
+
 - Studio portfolio descriptor schema ratified at version 1.1.0 after
   downstream review, before any consumer adoption (1.0.0 superseded
   unconsumed): canonical JSON Schema published in-repository with a strict
@@ -310,3 +312,10 @@ SCPN Levitated Dipole Core — CHANGELOG
   capability item shape, and a machine-protection object (independent
   final-veto owner with availability `not_assessed`) replacing the former
   boolean flag.
+
+### Fixed
+
+- Added the nullable `timing_uncertainty_s` channel member (always `null`;
+  no event-relative candidate is applicable) so the diagnostic-plan
+  channel shape matches the portfolio-uniform envelope 1.1.0 contract;
+  fixture regenerated and re-pinned.

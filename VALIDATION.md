@@ -16,7 +16,7 @@ followed by the evidence record of each implemented capability.
 ## Local gates
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict src tools tests benchmarks conftest.py` | zero errors, strict mode |
@@ -27,7 +27,7 @@ followed by the evidence record of each implemented capability.
 | Licensing | `reuse lint` | REUSE 3.x compliance of the full tree |
 | Workflow lint | `actionlint` | all files under `.github/workflows/` |
 | Workflow modularity | `python3 tools/audit_workflows.py` | distributed workflow inventory: single ownership per job, coordinator/gate contract, action pinning, size ceilings |
-| Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base|cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration round trip, deterministic level-0 record and tessellated model of the anchor coil set; base must raise `CadUnavailableError` for a CAD request, cad must build a B-rep model with its STEP digest |
+| Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base\|cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration round trip, deterministic level-0 record and tessellated model of the anchor coil set; base must raise `CadUnavailableError` for a CAD request, cad must build a B-rep model with its STEP digest |
 | Documentation | `python3 tools/preflight.py --only docs` | UTF-8 readability and relative-link integrity of every Markdown file |
 | Orchestrated | `python3 tools/preflight.py` | fail-closed run of all gates above |
 
@@ -45,7 +45,7 @@ declared and owned exactly once in the versioned inventory
 verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage |
@@ -237,7 +237,7 @@ at 180 dpi**, never off the PDF text layer.
 Two printed numbers come back out of relations they were not fitted to.
 
 | Quantity | Relation gives | Printed | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | resonant field at 6.4 GHz | 0.228633 T | 0.23 T | **anchor**, exact at 2 s.f. |
 | F-coil charge at 300 A C-coil | 933.19 kA-turns | 930 kA T | **anchor**, exact at 2 s.f. |
 | ampere-turns at the operational current | 1.303 MA-turns | "> 1.2 MA" | consistent with the printed floor |
@@ -253,7 +253,7 @@ convention is not carried across again.
 ### What does not reproduce
 
 | Printed | Source's own numbers give | Status |
-|---|---|---|
+| --- | --- | --- |
 | "over 1.5 MA turns" | 1.303 MA-turns at the operational current; 1.322 MA-turns at the maximum charge | **not reproduced** |
 
 Checked at the maximum charge and not only at the operational current,
@@ -388,7 +388,7 @@ Measured on this body set, over the ten body placements of the two
 states, and **not** reused from a sibling family:
 
 | Quantity | Measured |
-|---|---|
+| --- | --- |
 | B-rep volume and area against the analytic forms | within `1e-14` relative |
 | faceting deficit as a fraction of its `2 d / r` bound | `0.0472` to `0.1195` |
 | tier-G1 mesh deficit against the polygon bound | equal, to twelve significant figures |

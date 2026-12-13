@@ -110,7 +110,7 @@ registry's schema is a group decision.
 Measured on this body set rather than reused from a sibling:
 
 | Quantity | Measured |
-|---|---|
+| --- | --- |
 | B-rep agreement with the analytic forms | within `1e-14` relative |
 | faceting deficit as a fraction of its bound | **0.0472 to 0.1195** across the ten body placements |
 | tier-G1 mesh deficit against the polygon bound | **equal**, to twelve significant figures |
